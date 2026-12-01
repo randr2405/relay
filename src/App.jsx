@@ -5,6 +5,7 @@ import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import ModulePage from './pages/ModulePage'
+import Production from './pages/Production'
 
 function Home() {
   const { profile } = useAuth()
@@ -35,7 +36,7 @@ export default function App() {
           path="/production"
           element={
             <ProtectedRoute roles={['admin', 'site_manager', 'production']}>
-              <ModulePage title="Production" description="Live output and scoreboard." />
+              <Production />
             </ProtectedRoute>
           }
         />

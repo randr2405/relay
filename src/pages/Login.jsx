@@ -27,37 +27,45 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-xl border border-slate-800 bg-slate-900/60 p-8 shadow-xl">
+      <div className="w-full max-w-sm rounded-3xl border border-line bg-surface p-8 shadow-xl shadow-lilac/30">
         <div className="mb-6 text-center">
-          <h1 className="text-3xl font-semibold tracking-tight text-emerald-400">Relay</h1>
-          <p className="mt-1 text-sm text-slate-400">Production and dispatch control</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-lilac-deep">Relay</h1>
+          <p className="mt-1 text-sm text-ink-soft">Production and dispatch control</p>
+          <div className="mx-auto mt-4 flex w-24 justify-center gap-1.5">
+            <span className="h-1.5 flex-1 rounded-full bg-lilac" />
+            <span className="h-1.5 flex-1 rounded-full bg-mint" />
+            <span className="h-1.5 flex-1 rounded-full bg-peach" />
+            <span className="h-1.5 flex-1 rounded-full bg-sky" />
+          </div>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1 block text-sm text-slate-300">Email</label>
+            <label className="mb-1 block text-sm text-ink-soft">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm outline-none focus:border-emerald-500"
+              className="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm text-ink outline-none focus:border-lilac-deep focus:ring-2 focus:ring-lilac/50"
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm text-slate-300">Password</label>
+            <label className="mb-1 block text-sm text-ink-soft">Password</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm outline-none focus:border-emerald-500"
+              className="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm text-ink outline-none focus:border-lilac-deep focus:ring-2 focus:ring-lilac/50"
             />
           </div>
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && (
+            <p className="rounded-xl bg-rose/50 px-3 py-2 text-sm text-rose-deep">{error}</p>
+          )}
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-md bg-emerald-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-emerald-400 disabled:opacity-60"
+            className="w-full rounded-xl bg-lilac-deep px-4 py-2.5 text-sm font-medium text-white transition hover:bg-lilac-deep/90 disabled:opacity-60"
           >
             {busy ? 'Signing in…' : 'Sign in'}
           </button>

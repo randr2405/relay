@@ -7,7 +7,7 @@ export default function ProtectedRoute({ roles, children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-slate-400">
+      <div className="min-h-screen flex items-center justify-center text-ink-soft">
         Loading…
       </div>
     )
@@ -17,11 +17,13 @@ export default function ProtectedRoute({ roles, children }) {
 
   if (!profile) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 text-center px-6">
-        <p className="text-slate-300">Your account has no role assigned yet. Contact the administrator.</p>
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-6 text-center">
+        <p className="max-w-sm rounded-2xl border border-line bg-surface px-6 py-4 text-ink shadow-lg shadow-lilac/20">
+          Your account has no role assigned yet. Contact the administrator.
+        </p>
         <button
           onClick={signOut}
-          className="rounded-md bg-slate-800 px-4 py-2 text-sm hover:bg-slate-700"
+          className="rounded-full bg-peach px-5 py-2 text-sm text-peach-deep transition hover:bg-peach/70"
         >
           Sign out
         </button>

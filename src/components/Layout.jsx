@@ -9,20 +9,20 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+      <header className="border-b border-line bg-surface/80 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-6">
-            <span className="text-xl font-semibold tracking-tight text-emerald-400">Relay</span>
+            <span className="text-xl font-semibold tracking-tight text-lilac-deep">Relay</span>
             <nav className="flex gap-1">
               {modules.map((m) => (
                 <NavLink
                   key={m.path}
                   to={m.path}
                   className={({ isActive }) =>
-                    `rounded-md px-3 py-1.5 text-sm transition ${
+                    `rounded-full px-4 py-1.5 text-sm transition ${
                       isActive
-                        ? 'bg-emerald-500/15 text-emerald-300'
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                        ? 'bg-lilac/50 text-lilac-deep'
+                        : 'text-ink-soft hover:bg-sky/40 hover:text-sky-deep'
                     }`
                   }
                 >
@@ -33,14 +33,14 @@ export default function Layout() {
           </div>
           <div className="flex items-center gap-4 text-sm">
             <div className="text-right leading-tight">
-              <div className="text-slate-200">{profile.full_name}</div>
-              <div className="text-xs text-slate-500">
+              <div className="text-ink">{profile.full_name}</div>
+              <div className="mt-1 inline-block rounded-full bg-mint/70 px-2 py-0.5 text-xs text-mint-deep">
                 {ROLE_LABELS[profile.role]} · {siteLabel}
               </div>
             </div>
             <button
               onClick={signOut}
-              className="rounded-md bg-slate-800 px-3 py-1.5 hover:bg-slate-700"
+              className="rounded-full bg-peach px-4 py-1.5 text-peach-deep transition hover:bg-peach/70"
             >
               Sign out
             </button>

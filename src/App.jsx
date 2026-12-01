@@ -4,9 +4,11 @@ import { homeFor } from './lib/modules'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
-import ModulePage from './pages/ModulePage'
+import Admin from './pages/Admin'
 import Production from './pages/Production'
 import Dispatch from './pages/Dispatch'
+import Stock from './pages/Stock'
+import Invoicing from './pages/Invoicing'
 
 function Home() {
   const { profile } = useAuth()
@@ -29,7 +31,7 @@ export default function App() {
           path="/admin"
           element={
             <ProtectedRoute roles={['admin']}>
-              <ModulePage title="Admin" description="Both factories, profitability, users." />
+              <Admin />
             </ProtectedRoute>
           }
         />
@@ -53,7 +55,7 @@ export default function App() {
           path="/stock"
           element={
             <ProtectedRoute roles={['admin', 'site_manager', 'stock']}>
-              <ModulePage title="Stock" description="Items, movements, reorder levels." />
+              <Stock />
             </ProtectedRoute>
           }
         />
@@ -61,7 +63,7 @@ export default function App() {
           path="/invoicing"
           element={
             <ProtectedRoute roles={['admin', 'invoicing']}>
-              <ModulePage title="Invoicing" description="Invoice imports and costs." />
+              <Invoicing />
             </ProtectedRoute>
           }
         />

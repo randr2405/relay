@@ -6,6 +6,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import ModulePage from './pages/ModulePage'
 import Production from './pages/Production'
+import Dispatch from './pages/Dispatch'
 
 function Home() {
   const { profile } = useAuth()
@@ -44,7 +45,7 @@ export default function App() {
           path="/dispatch"
           element={
             <ProtectedRoute roles={['admin', 'site_manager', 'dispatch']}>
-              <ModulePage title="Dispatch" description="Queue, received, shipped, remaining." />
+              <Dispatch />
             </ProtectedRoute>
           }
         />

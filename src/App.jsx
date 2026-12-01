@@ -6,9 +6,13 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import Admin from './pages/Admin'
 import Production from './pages/Production'
+import Station from './pages/Station'
+import Schedule from './pages/Schedule'
 import Dispatch from './pages/Dispatch'
 import Stock from './pages/Stock'
 import Invoicing from './pages/Invoicing'
+import Staff from './pages/Staff'
+import Users from './pages/Users'
 
 function Home() {
   const { profile } = useAuth()
@@ -44,6 +48,22 @@ export default function App() {
           }
         />
         <Route
+          path="/station"
+          element={
+            <ProtectedRoute roles={['admin', 'site_manager', 'production']}>
+              <Station />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/schedule"
+          element={
+            <ProtectedRoute roles={['admin', 'site_manager', 'production']}>
+              <Schedule />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/dispatch"
           element={
             <ProtectedRoute roles={['admin', 'site_manager', 'dispatch']}>
@@ -64,6 +84,22 @@ export default function App() {
           element={
             <ProtectedRoute roles={['admin', 'invoicing']}>
               <Invoicing />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/staff"
+          element={
+            <ProtectedRoute roles={['admin', 'site_manager']}>
+              <Staff />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/users"
+          element={
+            <ProtectedRoute roles={['admin']}>
+              <Users />
             </ProtectedRoute>
           }
         />

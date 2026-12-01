@@ -1,9 +1,13 @@
 export const MODULES = [
   { path: '/admin', label: 'Admin', roles: ['admin'] },
   { path: '/production', label: 'Production', roles: ['admin', 'site_manager', 'production'] },
+  { path: '/station', label: 'Station', roles: ['admin', 'site_manager', 'production'] },
+  { path: '/schedule', label: 'Schedule', roles: ['admin', 'site_manager', 'production'] },
   { path: '/dispatch', label: 'Dispatch', roles: ['admin', 'site_manager', 'dispatch'] },
   { path: '/stock', label: 'Stock', roles: ['admin', 'site_manager', 'stock'] },
   { path: '/invoicing', label: 'Invoicing', roles: ['admin', 'invoicing'] },
+  { path: '/staff', label: 'Staff', roles: ['admin', 'site_manager'] },
+  { path: '/users', label: 'Users', roles: ['admin'] },
 ]
 
 export const SITE_NAMES = {

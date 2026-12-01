@@ -10,16 +10,16 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="border-b border-line bg-surface/80 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-          <div className="flex items-center gap-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-6">
             <span className="text-xl font-semibold tracking-tight text-lilac-deep">Relay</span>
-            <nav className="flex gap-1">
+            <nav className="flex gap-1 overflow-x-auto">
               {modules.map((m) => (
                 <NavLink
                   key={m.path}
                   to={m.path}
                   className={({ isActive }) =>
-                    `rounded-full px-4 py-1.5 text-sm transition ${
+                    `whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition ${
                       isActive
                         ? 'bg-lilac/50 text-lilac-deep'
                         : 'text-ink-soft hover:bg-sky/40 hover:text-sky-deep'

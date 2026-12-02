@@ -4,6 +4,8 @@ import { useAuth } from '../context/AuthContext'
 import { SITE_NAMES } from '../lib/modules'
 
 const QUICK = [5, 10, 20, 50]
+const MAX_GAP_HOURS = 2
+const MIN_HOURS = 1 / 60
 
 function tileClass(row) {
   if (Number(row.hours_today) === 0) return 'border-sky bg-sky/30'
@@ -14,6 +16,14 @@ function tileClass(row) {
   return 'border-rose bg-rose/40'
 }
 
+function fmtHours(h) {
+  const minutes = Math.round(h * 60)
+  if (minutes < 60) return `${minutes} min`
+  const whole = Math.floor(minutes / 60)
+  const rest = minutes % 60
+  return rest === 0 ? `${whole} h` : `${whole} h ${rest} min`
+}
+
 export default function Station() {
   const { profile } = useAuth()
   const isAdmin = profile.role === 'admin'
@@ -21,6 +31,7 @@ export default function Station() {
   const [site, setSite] = useState(profile.site_id ?? 'newcastle')
   const [board, setBoard] = useState([])
   const [jobs, setJobs] = useState([])
+  const [lastLog, setLastLog] = useState({})
   const [staffId, setStaffId] = useState('')
   const [jobId, setJobId] = useState('')
   const [hours, setHours] = useState('1')
@@ -29,16 +40,29 @@ export default function Station() {
   const [busy, setBusy] = useState(false)
 
   const load = useCallback(async () => {
-    const [boardRes, jobRes] = await Promise.all([
+    const dayStart = new Date()
+    dayStart.setHours(0, 0, 0, 0)
+    const [boardRes, jobRes, logRes] = await Promise.all([
       supabase.from('staff_scoreboard').select('*').eq('site_id', site).order('name'),
       supabase
         .from('dispatch_queue')
         .select('*')
         .eq('site_id', site)
         .order('due_date', { ascending: true, nullsFirst: false }),
+      supabase
+        .from('production_logs')
+        .select('staff_id, logged_at')
+        .eq('site_id', site)
+        .gte('logged_at', dayStart.toISOString())
+        .order('logged_at', { ascending: false }),
     ])
     setBoard(boardRes.data ?? [])
     setJobs((jobRes.data ?? []).filter((j) => Number(j.qty_ordered) > Number(j.produced)))
+    const latest = {}
+    ;(logRes.data ?? []).forEach((l) => {
+      if (!latest[l.staff_id]) latest[l.staff_id] = l.logged_at
+    })
+    setLastLog(latest)
   }, [site])
 
   useEffect(() => {
@@ -55,8 +79,21 @@ export default function Station() {
   const staff = board.find((b) => b.staff_id === staffId)
   const ready = Boolean(staffId && jobId)
 
+  function hoursFor(id) {
+    const block = Number(hours)
+    const last = lastLog[id]
+    if (!last) return { value: block, source: 'block' }
+    const gap = (Date.now() - new Date(last).getTime()) / 3600000
+    if (gap > MAX_GAP_HOURS) return { value: block, source: 'block' }
+    return { value: Math.max(gap, MIN_HOURS), source: 'elapsed' }
+  }
+
+  const preview = staffId ? hoursFor(staffId) : null
+
   async function log(qty) {
     if (!ready || !(qty > 0)) return
+    const calc = hoursFor(staffId)
+    const value = Math.round(calc.value * 1000) / 1000
     setBusy(true)
     setMsg(null)
     const { error } = await supabase.from('production_logs').insert({
@@ -64,7 +101,7 @@ export default function Station() {
       job_id: jobId,
       staff_id: staffId,
       qty,
-      hours: Number(hours),
+      hours: value,
       logged_by: profile.id,
     })
     setBusy(false)
@@ -72,7 +109,7 @@ export default function Station() {
       setMsg({ type: 'error', text: error.message })
       return
     }
-    setMsg({ type: 'ok', text: `${staff?.name}: +${qty} logged` })
+    setMsg({ type: 'ok', text: `${staff?.name}: +${qty} logged over ${fmtHours(value)}` })
     setCustom('')
     load()
   }
@@ -82,21 +119,24 @@ export default function Station() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="text-2xl font-semibold text-ink">Station</h2>
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex rounded-full border border-line bg-surface p-1 text-sm">
-            {[
-              ['0.5', '30 min'],
-              ['1', '1 hour'],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                onClick={() => setHours(value)}
-                className={`rounded-full px-4 py-1.5 transition ${
-                  hours === value ? 'bg-lilac/50 text-lilac-deep' : 'text-ink-soft'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+          <div className="flex items-center gap-2 text-sm text-ink-soft">
+            <span>First log or after a break</span>
+            <div className="flex rounded-full border border-line bg-surface p-1 text-sm">
+              {[
+                ['0.5', '30 min'],
+                ['1', '1 hour'],
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  onClick={() => setHours(value)}
+                  className={`rounded-full px-4 py-1.5 transition ${
+                    hours === value ? 'bg-lilac/50 text-lilac-deep' : 'text-ink-soft'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
           {isAdmin && (
             <select
@@ -160,8 +200,10 @@ export default function Station() {
 
       <div className="rounded-3xl border border-line bg-surface p-6 shadow-lg shadow-lilac/20">
         <div className="mb-4 text-sm text-ink-soft">
-          {ready
-            ? `Logging for ${staff?.name} (${hours === '0.5' ? '30 min' : '1 hour'} block)`
+          {ready && preview
+            ? `Logging for ${staff?.name}: this tap counts ${fmtHours(preview.value)} (${
+                preview.source === 'elapsed' ? 'time since last log' : 'standard block'
+              })`
             : 'Select a job and a staff member first'}
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

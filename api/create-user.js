@@ -32,14 +32,24 @@ export default async function handler(req, res) {
     return
   }
 
-  const { data: callerProfile } = await admin
+  const { data: callerProfile, error: lookupError } = await admin
     .from('profiles')
     .select('role')
     .eq('id', caller.user.id)
     .maybeSingle()
 
-  if (callerProfile?.role !== 'admin') {
-    res.status(403).json({ error: 'Admins only' })
+  if (lookupError) {
+    res.status(500).json({ error: `Profile lookup failed: ${lookupError.message}` })
+    return
+  }
+
+  if (!callerProfile) {
+    res.status(403).json({ error: 'No profile found for this login' })
+    return
+  }
+
+  if (callerProfile.role !== 'admin') {
+    res.status(403).json({ error: `Admins only (your role: ${callerProfile.role})` })
     return
   }
 

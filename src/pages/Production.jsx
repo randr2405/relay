@@ -144,8 +144,8 @@ export default function Production() {
         site_id: r.site_id,
         job_id: job.job_id,
         staff_id: r.staff_id,
-        qty: Math.max(0, Math.round(target * (bias + Math.random() * 0.2))),
-        hours: 1,
+        qty: Math.max(0, Math.round(target * 0.25 * (bias + Math.random() * 0.2))),
+        hours: 0.25,
         logged_by: profile.id,
       })
     })

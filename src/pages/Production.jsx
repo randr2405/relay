@@ -254,7 +254,7 @@ export default function Production() {
                 <div className={`h-full rounded-full transition-all ${s.bar}`} style={{ width: `${pct}%` }} />
               </div>
               <div className="mt-3 text-xs text-ink-soft">
-                {row.qty_today} units · {Number(row.hours_today)} h logged
+                {row.qty_today} units · {Number(row.hours_today).toFixed(1)} h logged
               </div>
             </div>
           )

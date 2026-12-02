@@ -139,11 +139,12 @@ export default function Production() {
       if (jobs.length === 0) return
       const job = jobs[Math.floor(Math.random() * jobs.length)]
       const target = Number(r.target_per_hour)
+      const bias = 0.6 + (([...r.staff_id].reduce((a, c) => a + c.charCodeAt(0), 0) % 6) * 0.1)
       rows.push({
         site_id: r.site_id,
         job_id: job.job_id,
         staff_id: r.staff_id,
-        qty: Math.max(0, Math.round(target * (0.6 + Math.random() * 0.6))),
+        qty: Math.max(0, Math.round(target * (bias + Math.random() * 0.2))),
         hours: 1,
         logged_by: profile.id,
       })
